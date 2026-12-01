@@ -54,7 +54,7 @@ function home() {
       .slice(0, 4)
       .map((r) => ({ src: r.photos[0]!, name: r.name })),
   ];
-  return `<section class="staging-hero" aria-label="VRRA homepage slideshow"><div class="hero-slides" aria-hidden="true">${slides.map((s, i) => `<img class="hero-slide ${i === 0 ? "is-active" : ""}" src="${esc(s.src)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`).join("")}</div><div class="christmas-lights" aria-hidden="true"></div><img class="christmas-tree" src="assets/brand/christmas-tree.svg" alt="" aria-hidden="true"><div class="wrap hero-content"><h1>Vancouver Rabbit<br>Rescue &amp; Advocacy</h1><h2>Rescue, Shelter and<br>Adopt Rabbits as House Pets</h2><p>Participate in our animal-saving mission and help us continue creating a better tomorrow for our rescues.</p><div class="hero-actions"><a class="button" href="#/rabbits">Adoptable Rabbits</a><a class="scroll-more" href="#how-it-works">Scroll More ↓</a></div><div class="hero-controls" role="group" aria-label="Hero slideshow controls"><button id="hero-prev" aria-label="Previous hero photo">←</button><span id="hero-count">1 / ${slides.length}</span><button id="hero-next" aria-label="Next hero photo">→</button><button id="hero-pause">Pause slideshow</button></div></div></section><section class="wrap section" id="how-it-works"><h2 class="center-heading">6 Ways to help Rabbits</h2><div class="help-grid"><article><h3><a href="#/rabbits">1. Adopt</a></h3><p>Adopting a homeless animal means not only giving them a new life, but also freeing up space for another rabbit in need. So many rabbits are waiting at rescues for homes they all deserve!</p></article><article><h3><a href="#/demo/store">2. Support</a></h3><p>Like, share, attend, and discuss! Spread the word and shop our VRRA store—every penny goes to the rabbits.</p></article><article><h3><a href="#/demo/volunteer-foster">3. Foster</a></h3><p>Fostering saves lives and is very rewarding! Foster families help rabbits become more adoptable by providing positive environments and reducing shelter stress.</p></article><article><h3><a href="#/demo/volunteer-foster">4. Volunteer</a></h3><p>Fundraising, cage cleaning, social media, admin, communications, event planning—admin… everyone has a skill or talent rabbits can benefit from!</p></article><article><h3><a href="#/demo/donate">5. Donate</a></h3><p>Rescuing animals isn’t cheap. From feed to vet costs, there’s all kinds of expenses to cover. Every little bit helps a lot!</p></article><article><h3><a href="#/demo/rescue/surrenders-feral-rabbits">6. Surrenders and Feral Rabbits</a></h3><p>Some rabbits are surrendered by owners or abandoned outdoors, where they can’t survive on their own. VRRA helps rescue and care for these rabbits.</p></article></div></section><section class="adoption-section"><div class="wrap section"><div class="section-head"><h2>Rabbits for adoption</h2><a class="button" href="#/rabbits">Adoptable Rabbits</a></div><div class="rabbit-grid">${available.slice(0, 3).map(card).join("") || "<p>No available rabbits in this demo.</p>"}</div></div></section><section class="wrap section donation-section"><h2>Help Us Help Them</h2><p>Your donation provides food, shelter, and medical care for rabbits in need. Every dollar makes a difference.<br>Give today and be a part of their rescue story.</p><a class="button" href="#/demo/donate">DONATE</a></section>`;
+  return `<section class="staging-hero" aria-label="VRRA homepage slideshow"><div class="hero-slides" aria-hidden="true">${slides.map((s, i) => `<img class="hero-slide ${i === 0 ? "is-active" : ""}" src="${esc(s.src)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`).join("")}</div><div class="christmas-lights" aria-hidden="true"></div><img class="christmas-tree" src="assets/brand/christmas-tree.svg" alt="" aria-hidden="true"><div class="wrap hero-content"><h1>Vancouver Rabbit<br>Rescue &amp; Advocacy</h1><h2>Rescue, Shelter and<br>Adopt Rabbits as House Pets</h2><p>Participate in our animal-saving mission and help us continue creating a better tomorrow for our rescues.</p><div class="hero-actions"><a class="button" href="#/rabbits">Adoptable Rabbits</a><a class="scroll-more" href="#how-it-works">Scroll More ↓</a></div><div class="hero-controls" role="group" aria-label="Hero slideshow controls"><button id="hero-prev" aria-label="Previous hero photo">←</button><span id="hero-count">1 / ${slides.length}</span><button id="hero-next" aria-label="Next hero photo">→</button></div></div></section><section class="wrap section" id="how-it-works"><h2 class="center-heading">6 Ways to help Rabbits</h2><div class="help-grid"><article><h3><a href="#/rabbits">1. Adopt</a></h3><p>Adopting a homeless animal means not only giving them a new life, but also freeing up space for another rabbit in need. So many rabbits are waiting at rescues for homes they all deserve!</p></article><article><h3><a href="#/demo/store">2. Support</a></h3><p>Like, share, attend, and discuss! Spread the word and shop our VRRA store—every penny goes to the rabbits.</p></article><article><h3><a href="#/demo/volunteer-foster">3. Foster</a></h3><p>Fostering saves lives and is very rewarding! Foster families help rabbits become more adoptable by providing positive environments and reducing shelter stress.</p></article><article><h3><a href="#/demo/volunteer-foster">4. Volunteer</a></h3><p>Fundraising, cage cleaning, social media, admin, communications, event planning—admin… everyone has a skill or talent rabbits can benefit from!</p></article><article><h3><a href="#/demo/donate">5. Donate</a></h3><p>Rescuing animals isn’t cheap. From feed to vet costs, there’s all kinds of expenses to cover. Every little bit helps a lot!</p></article><article><h3><a href="#/demo/rescue/surrenders-feral-rabbits">6. Surrenders and Feral Rabbits</a></h3><p>Some rabbits are surrendered by owners or abandoned outdoors, where they can’t survive on their own. VRRA helps rescue and care for these rabbits.</p></article></div></section><section class="adoption-section"><div class="wrap section"><div class="section-head"><h2>Rabbits for adoption</h2><a class="button" href="#/rabbits">Adoptable Rabbits</a></div><div class="rabbit-grid">${available.slice(0, 3).map(card).join("") || "<p>No available rabbits in this demo.</p>"}</div></div></section><section class="wrap section donation-section"><h2>Help Us Help Them</h2><p>Your donation provides food, shelter, and medical care for rabbits in need. Every dollar makes a difference.<br>Give today and be a part of their rescue story.</p><a class="button" href="#/demo/donate">DONATE</a></section>`;
 }
 function browse() {
   const active = rows.filter((r) => r.status === "available");
@@ -194,10 +194,6 @@ function bind() {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let index = 0,
       paused = motion.matches;
-    const pause = $<HTMLButtonElement>("#hero-pause");
-    const update = () => {
-      pause.textContent = paused ? "Play slideshow" : "Pause slideshow";
-    };
     const show = (direction: number) => {
       slides[index]?.classList.remove("is-active");
       index = (index + direction + slides.length) % slides.length;
@@ -206,7 +202,6 @@ function bind() {
     };
     const stop = () => {
       paused = true;
-      update();
     };
     $("#hero-prev").onclick = () => {
       stop();
@@ -251,13 +246,11 @@ function bind() {
       },
       { passive: true },
     );
-    pause.onclick = () => {
-      paused = !paused;
-      update();
-    };
     hero
       .querySelectorAll("a")
       .forEach((a) => a.addEventListener("focus", stop));
+    hero.addEventListener("pointerdown", stop);
+    hero.addEventListener("focusin", stop);
     const onMotion = () => {
       if (motion.matches) stop();
     };
@@ -274,7 +267,6 @@ function bind() {
       clearInterval(timer);
       motion.removeEventListener("change", onMotion);
     };
-    update();
   }
 
   if (optional("#filters")) {
