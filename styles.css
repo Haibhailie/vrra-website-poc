@@ -1249,3 +1249,331 @@ h3 {
   }
 }
 
+/* Seasonal theme: change these tokens to reskin the POC without changing content. */
+:root {
+  --ink: #213c32;
+  --muted: #536458;
+  --paper: #fffcf5;
+  --mint: #edf3e9;
+  --line: #d9dfd0;
+  --accent: #caa45c;
+  --blue: #a5273d;
+  --header-blue: #194b3b;
+  --festive-gold: #e6c983;
+}
+body {
+  background: var(--paper);
+}
+.preview-banner {
+  background: #f4ead5;
+  color: #344b3e;
+}
+.site-header {
+  border-bottom: 3px solid var(--festive-gold);
+}
+.site-header .brand {
+  background: #fffaf0;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+#primary-nav,
+.menu-toggle {
+  color: #fffaf0;
+}
+.nav-group > div {
+  color: var(--ink);
+  background: #fffaf0;
+}
+.button:hover {
+  background: #821e30;
+  color: white;
+}
+.button.secondary:hover {
+  background: #eee8db;
+  color: var(--ink);
+}
+.staging-hero {
+  background-image:
+    linear-gradient(90deg, #122f26c9, #182c2666), url("/assets/brand/hero.jpg");
+}
+.staging-hero h2 {
+  color: var(--festive-gold);
+}
+.help-grid article {
+  background: #f1f4e9;
+  border-top: 3px solid #bd9a54;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.help-grid article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px #243c3212;
+}
+.adoption-section,
+.site-footer {
+  background: #eaf0e5;
+}
+.site-footer {
+  color: var(--ink);
+  border-top: 3px solid var(--festive-gold);
+}
+.filters {
+  background: #edf3e9;
+}
+.rabbit-card {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.rabbit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #193d3022;
+}
+.rabbit-carousel {
+  position: relative;
+}
+.carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.carousel-controls .button {
+  padding: 10px 17px;
+}
+.rabbit-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 4px 24px;
+  scrollbar-color: #9eae99 transparent;
+}
+.rabbit-track .rabbit-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.staff-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.staff-tabs a {
+  padding: 12px 18px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.staff-tabs a[aria-current="page"] {
+  background: var(--ink);
+  color: white;
+  border: 0;
+}
+.benefits-title {
+  font-size: clamp(30px, 4vw, 48px);
+  margin-top: 35px;
+}
+.benefits-panel {
+  min-height: 220px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.demo-placeholder {
+  max-width: 800px;
+  margin: 35px auto;
+  padding: clamp(24px, 5vw, 60px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 12px 40px #193d300a;
+}
+.demo-placeholder h1 {
+  margin-top: 20px;
+}
+.demo-placeholder h2 {
+  font-size: 30px;
+}
+@media (max-width: 800px) {
+  .rabbit-track .rabbit-card {
+    flex-basis: calc((100% - 24px) / 2);
+  }
+}
+@media (max-width: 650px) {
+  .site-header .brand {
+    padding: 6px;
+  }
+  .header-inner {
+    gap: 8px;
+  }
+  .rabbit-track .rabbit-card {
+    flex-basis: 88%;
+  }
+  .staff-tabs {
+    flex-direction: column;
+    width: 100%;
+    order: initial;
+  }
+  .staff-tabs a {
+    font-size: 14px;
+  }
+  .demo-placeholder .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .carousel-controls {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rabbit-card:hover,
+  .help-grid article:hover {
+    transform: none;
+  }
+}
+
+/* Hero slideshow and lightweight, noninteractive holiday decorations. */
+.staging-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #173c2f;
+  padding: 100px 0 35px;
+  min-height: 650px;
+}
+.hero-slides,
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-slides {
+  z-index: -2;
+  background: #173c2f;
+}
+.hero-slide {
+  object-fit: cover;
+  object-position: center 45%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.hero-slide.is-active {
+  opacity: 1;
+}
+.staging-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #102e25e8 0%, #142b2399 65%, #122b2266);
+}
+.christmas-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  background: url("/assets/brand/christmas-lights.svg") repeat-x top center /
+    400px 80px;
+  pointer-events: none;
+}
+.christmas-tree {
+  position: absolute;
+  bottom: 16px;
+  right: 30px;
+  width: 100px;
+  height: 130px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 7px #0004);
+}
+.hero-content {
+  position: relative;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 30px;
+}
+.hero-actions .scroll-more {
+  display: inline-block;
+  margin: 0;
+  font-size: 16px;
+}
+.hero-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  width: fit-content;
+  background: #102b25b3;
+  border: 1px solid #e6c98377;
+  border-radius: 30px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+.hero-controls button {
+  background: transparent;
+  color: #fffaf0;
+  border: 0;
+  border-radius: 22px;
+  padding: 10px 14px;
+  min-height: 40px;
+}
+.hero-controls button:hover {
+  background: #ffffff22;
+}
+.hero-controls button:focus-visible {
+  outline-color: #ffe0a0;
+}
+#hero-count {
+  min-width: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 650px) {
+  .staging-hero {
+    padding-top: 80px;
+    min-height: 690px;
+    padding-bottom: 95px;
+  }
+  .staging-hero h1 {
+    font-size: clamp(35px, 9.5vw, 45px);
+  }
+  .christmas-lights {
+    background-size: 300px 60px;
+    height: 65px;
+  }
+  .christmas-tree {
+    width: 60px;
+    height: 80px;
+    bottom: 8px;
+    right: 16px;
+  }
+  .hero-actions {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero-actions .button {
+    font-size: 13px;
+    padding: 13px 18px;
+  }
+  .hero-controls {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .hero-controls button {
+    padding: 10px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+  }
+}

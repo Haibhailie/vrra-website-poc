@@ -110,4 +110,8 @@ TypeScript does not replace runtime validation: imported JSON and browser-stored
 
 The POC uses the logo, hero photograph, homepage wording, navigation labels, contact details, and blue palette from https://sub2.vrra.org/vrra/ (reviewed November 30, 2026). Original logo and hero assets are stored locally in `public/assets/brand/`. Fonts match staging: Crimson Text and Plus Jakarta Sans. The footer adoption mail link matches its displayed email address.
 
-Adoptable Rabbits opens the local POC directory. Other public navigation links return to staging; those pages have not been migrated. Staff demo remains accessible from the separate preview notice. The events calendar and Instagram feed are not reproduced in this POC.
+Adoptable Rabbits opens the local POC directory. Other public navigation links open explicit demo placeholder screens; those pages have not been migrated. Staff demo remains accessible from the separate preview notice. The events calendar and Instagram feed are not reproduced in this POC.
+
+## Seasonal demo presentation
+
+The seasonal theme tokens at the end of `styles.css` control the evergreen, cranberry, cream, and gold palette. Homepage copy, logo, and rabbit records remain unchanged. The homepage rabbit carousel has previous/next and play/pause controls, touch scrolling, and reduced-motion support. Automatic movement pauses on interaction and while the page is hidden. Unbuilt site pages use `#/demo/...` routes rather than sending visitors to staging. Staff demo includes an intentionally empty WordPress benefits section.

@@ -9,6 +9,8 @@ import type { Rabbit } from "./types";
 import { openDB, readLocal, saveLocal } from "./storage";
 import { required as $, optional } from "./dom";
 const main = $("main");
+let heroCleanup: (() => void) | undefined;
+let carouselCleanup: (() => void) | undefined;
 let rows: Rabbit[] = [],
   seed: Rabbit[] = [];
 let dirty = false,
@@ -46,7 +48,14 @@ const pageTitle = (eyebrow: string, title: string, body: string) =>
   `<div class="page-title"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p>${body}</p></div>`;
 function home() {
   const available = rows.filter((r) => r.status === "available");
-  return `<section class="staging-hero"><div class="wrap"><h1>Vancouver Rabbit<br>Rescue &amp; Advocacy</h1><h2>Rescue, Shelter and<br>Adopt Rabbits as House Pets</h2><p>Participate in our animal-saving mission and help us continue creating a better tomorrow for our rescues.</p><a class="scroll-more" href="#how-it-works">Scroll More ↓</a></div></section><section class="wrap section" id="how-it-works"><h2 class="center-heading">6 Ways to help Rabbits</h2><div class="help-grid"><article><h3><a href="#/rabbits">1. Adopt</a></h3><p>Adopting a homeless animal means not only giving them a new life, but also freeing up space for another rabbit in need. So many rabbits are waiting at rescues for homes they all deserve!</p></article><article><h3><a href="https://sub2.vrra.org/vrra/store/">2. Support</a></h3><p>Like, share, attend, and discuss! Spread the word and shop our VRRA store—every penny goes to the rabbits.</p></article><article><h3><a href="https://sub2.vrra.org/vrra/volunteer-foster/">3. Foster</a></h3><p>Fostering saves lives and is very rewarding! Foster families help rabbits become more adoptable by providing positive environments and reducing shelter stress.</p></article><article><h3><a href="https://sub2.vrra.org/vrra/volunteer-foster/">4. Volunteer</a></h3><p>Fundraising, cage cleaning, social media, admin, communications, event planning—admin… everyone has a skill or talent rabbits can benefit from!</p></article><article><h3><a href="https://sub2.vrra.org/vrra/donate/">5. Donate</a></h3><p>Rescuing animals isn’t cheap. From feed to vet costs, there’s all kinds of expenses to cover. Every little bit helps a lot!</p></article><article><h3><a href="https://sub2.vrra.org/vrra/rescue/surrenders-feral-rabbits/">6. Surrenders and Feral Rabbits</a></h3><p>Some rabbits are surrendered by owners or abandoned outdoors, where they can’t survive on their own. VRRA helps rescue and care for these rabbits.</p></article></div></section><section class="adoption-section"><div class="wrap section"><div class="section-head"><h2>Rabbits for adoption</h2><a class="button" href="#/rabbits">Adoptable Rabbits</a></div><div class="rabbit-grid">${available.slice(0, 3).map(card).join("") || "<p>No available rabbits in this demo.</p>"}</div></div></section><section class="wrap section donation-section"><h2>Help Us Help Them</h2><p>Your donation provides food, shelter, and medical care for rabbits in need. Every dollar makes a difference.<br>Give today and be a part of their rescue story.</p><a class="button" href="https://sub2.vrra.org/vrra/donate/">DONATE</a></section>`;
+  const slides = [
+    { src: "assets/brand/hero.jpg", name: "VRRA" },
+    ...available
+      .filter((r) => r.photos.length)
+      .slice(0, 4)
+      .map((r) => ({ src: r.photos[0]!, name: r.name })),
+  ];
+  return `<section class="staging-hero" aria-label="VRRA homepage slideshow"><div class="hero-slides" aria-hidden="true">${slides.map((s, i) => `<img class="hero-slide ${i === 0 ? "is-active" : ""}" src="${esc(s.src)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`).join("")}</div><div class="christmas-lights" aria-hidden="true"></div><img class="christmas-tree" src="assets/brand/christmas-tree.svg" alt="" aria-hidden="true"><div class="wrap hero-content"><h1>Vancouver Rabbit<br>Rescue &amp; Advocacy</h1><h2>Rescue, Shelter and<br>Adopt Rabbits as House Pets</h2><p>Participate in our animal-saving mission and help us continue creating a better tomorrow for our rescues.</p><div class="hero-actions"><a class="button" href="#/rabbits">Adoptable Rabbits</a><a class="scroll-more" href="#how-it-works">Scroll More ↓</a></div><div class="hero-controls" role="group" aria-label="Hero slideshow controls"><button id="hero-prev" aria-label="Previous hero photo">←</button><span id="hero-count">1 / ${slides.length}</span><button id="hero-next" aria-label="Next hero photo">→</button><button id="hero-pause">Pause slideshow</button></div></div></section><section class="wrap section" id="how-it-works"><h2 class="center-heading">6 Ways to help Rabbits</h2><div class="help-grid"><article><h3><a href="#/rabbits">1. Adopt</a></h3><p>Adopting a homeless animal means not only giving them a new life, but also freeing up space for another rabbit in need. So many rabbits are waiting at rescues for homes they all deserve!</p></article><article><h3><a href="#/demo/store">2. Support</a></h3><p>Like, share, attend, and discuss! Spread the word and shop our VRRA store—every penny goes to the rabbits.</p></article><article><h3><a href="#/demo/volunteer-foster">3. Foster</a></h3><p>Fostering saves lives and is very rewarding! Foster families help rabbits become more adoptable by providing positive environments and reducing shelter stress.</p></article><article><h3><a href="#/demo/volunteer-foster">4. Volunteer</a></h3><p>Fundraising, cage cleaning, social media, admin, communications, event planning—admin… everyone has a skill or talent rabbits can benefit from!</p></article><article><h3><a href="#/demo/donate">5. Donate</a></h3><p>Rescuing animals isn’t cheap. From feed to vet costs, there’s all kinds of expenses to cover. Every little bit helps a lot!</p></article><article><h3><a href="#/demo/rescue/surrenders-feral-rabbits">6. Surrenders and Feral Rabbits</a></h3><p>Some rabbits are surrendered by owners or abandoned outdoors, where they can’t survive on their own. VRRA helps rescue and care for these rabbits.</p></article></div></section><section class="adoption-section"><div class="wrap section"><div class="section-head"><h2>Rabbits for adoption</h2><a class="button" href="#/rabbits">Adoptable Rabbits</a></div><div class="rabbit-carousel" role="region" aria-roledescription="carousel" aria-label="Adoptable rabbits"><div class="carousel-controls"><button class="button secondary" id="previous-rabbit" aria-label="Previous rabbits">←</button><button class="button secondary" id="pause-rabbits">Pause slideshow</button><button class="button secondary" id="next-rabbit" aria-label="Next rabbits">→</button></div><div class="rabbit-track" id="rabbit-track" tabindex="0" aria-label="Rabbit profiles; scroll to explore">${available.map(card).join("") || "<p>No available rabbits in this demo.</p>"}</div></div></div></section><section class="wrap section donation-section"><h2>Help Us Help Them</h2><p>Your donation provides food, shelter, and medical care for rabbits in need. Every dollar makes a difference.<br>Give today and be a part of their rescue story.</p><a class="button" href="#/demo/donate">DONATE</a></section>`;
 }
 function browse() {
   const active = rows.filter((r) => r.status === "available");
@@ -66,10 +75,34 @@ function updateResults() {
 function profile(id: string) {
   const r = rows.find((r) => r.id === id);
   if (!r) return notFound();
-  return `<section class="wrap"><a class="back" href="#/rabbits">← Back to the rabbits</a><div class="profile"><div><img id="profile-photo" class="profile-main" src="${image(r)}" alt="${esc(r.name)}"><div class="gallery">${r.photos.map((p, i) => `<button data-photo="${i}" aria-label="View photo ${i + 1} of ${esc(r.name)}" aria-pressed="${i === 0}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div></div><div class="profile-info"><span class="pill ${r.status}">${statuses[r.status]} · demo</span><h1>Meet ${esc(r.name)}.</h1><div class="facts"><div><small>Sex</small>${esc(r.sex)}</div><div><small>Location</small>${esc(r.location)}</div></div><div class="chips">${r.tags.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</div><div class="description">${esc(r.description)}</div><div class="notice">This is a sample profile from an earlier import. Check with VRRA for current availability.</div><a class="button" href="https://www.vrra.org/wp-beta1/?page_id=3" target="_blank" rel="noopener">Read adoption information ↗</a></div></div></section>`;
+  return `<section class="wrap"><a class="back" href="#/rabbits">← Back to the rabbits</a><div class="profile"><div><img id="profile-photo" class="profile-main" src="${image(r)}" alt="${esc(r.name)}"><div class="gallery">${r.photos.map((p, i) => `<button data-photo="${i}" aria-label="View photo ${i + 1} of ${esc(r.name)}" aria-pressed="${i === 0}"><img src="${esc(p)}" alt="" loading="lazy"></button>`).join("")}</div></div><div class="profile-info"><span class="pill ${r.status}">${statuses[r.status]} · demo</span><h1>Meet ${esc(r.name)}.</h1><div class="facts"><div><small>Sex</small>${esc(r.sex)}</div><div><small>Location</small>${esc(r.location)}</div></div><div class="chips">${r.tags.map((t) => `<span class="pill">${esc(t)}</span>`).join("")}</div><div class="description">${esc(r.description)}</div><div class="notice">This is a sample profile from an earlier import. Check with VRRA for current availability.</div><a class="button" href="#/demo/adoption/how-to-adopt">Read adoption information ↗</a></div></div></section>`;
+}
+const demoPages: Record<string, string> = {
+  adoption: "Adopt",
+  "adoption/how-to-adopt": "How to adopt",
+  "volunteer-foster": "Volunteer & Foster",
+  rescue: "Rescue",
+  "rescue/happy-tails": "Happy Tails",
+  "rescue/surrenders-feral-rabbits": "Surrenders & Feral Rabbits",
+  "about-us": "About Us",
+  learn: "Learn",
+  "learn/resources": "Resources",
+  store: "Store",
+  donate: "Donate",
+  search: "Website search",
+};
+function demoPage(slug: string) {
+  const title = demoPages[slug] || "Page";
+  return `<section class="wrap section"><div class="demo-placeholder"><span class="pill">Demo POC</span><h1>${esc(title)}</h1><h2>This page is not ready yet.</h2><p>This website is a demo proof of concept. This section has not been built yet.</p><p>You can explore the homepage, adoptable rabbits, and staff demo.</p><div class="actions"><a class="button" href="#/">Back to homepage</a><a class="button secondary" href="#/rabbits">Adoptable Rabbits</a></div></div></section>`;
+}
+function staffTabs(benefits = false) {
+  return `<nav class="staff-tabs" aria-label="Staff demo sections"><a href="#/staff" ${!benefits ? 'aria-current="page"' : ""}>Rabbit directory</a><a href="#/staff/benefits" ${benefits ? 'aria-current="page"' : ""}>Benefits of switching over from WordPress</a></nav>`;
+}
+function benefits() {
+  return `<section class="wrap section">${staffTabs(true)}<h1 class="benefits-title">Benefits of switching over from WordPress</h1><div class="benefits-panel" aria-label="Benefits content"></div></section>`;
 }
 function staff() {
-  return `<section class="wrap">${pageTitle("A simpler way to care", "Your rabbit directory", "Add a new arrival, update a story, or mark a bunny as adopted—all in one place.")}<div class="notice"><strong>Staff workflow demo · saved on this browser only</strong>No sign-in or shared publishing yet. Changes affect your preview here, not WordPress or other visitors. Export a backup to keep or transfer your work. Never enter adopter information here.</div><div class="staff-toolbar"><label>Find a rabbit<input type="search" id="staff-search" placeholder="Search names, tags, descriptions…"></label><label>Status<select id="staff-status"><option value="">All statuses</option>${Object.entries(
+  return `<section class="wrap">${staffTabs()}${pageTitle("A simpler way to care", "Your rabbit directory", "Add a new arrival, update a story, or mark a bunny as adopted—all in one place.")}<div class="notice"><strong>Staff workflow demo · saved on this browser only</strong>No sign-in or shared publishing yet. Changes affect your preview here, not WordPress or other visitors. Export a backup to keep or transfer your work. Never enter adopter information here.</div><div class="staff-toolbar"><label>Find a rabbit<input type="search" id="staff-search" placeholder="Search names, tags, descriptions…"></label><label>Status<select id="staff-status"><option value="">All statuses</option>${Object.entries(
     statuses,
   )
     .map(([v, t]) => `<option value="${v}">${t}</option>`)
@@ -156,6 +189,117 @@ function errorText(error: unknown) {
         "Something went wrong. Your saved profiles have not been changed.";
 }
 function bind() {
+  const hero = optional<HTMLElement>(".staging-hero");
+  if (hero) {
+    const slides = [...hero.querySelectorAll<HTMLImageElement>(".hero-slide")];
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let index = 0,
+      paused = motion.matches;
+    const pause = $<HTMLButtonElement>("#hero-pause");
+    const update = () => {
+      pause.textContent = paused ? "Play slideshow" : "Pause slideshow";
+    };
+    const show = (direction: number) => {
+      slides[index]?.classList.remove("is-active");
+      index = (index + direction + slides.length) % slides.length;
+      slides[index]?.classList.add("is-active");
+      $("#hero-count").textContent = `${index + 1} / ${slides.length}`;
+    };
+    const stop = () => {
+      paused = true;
+      update();
+    };
+    $("#hero-prev").onclick = () => {
+      stop();
+      show(-1);
+    };
+    $("#hero-next").onclick = () => {
+      stop();
+      show(1);
+    };
+    pause.onclick = () => {
+      paused = !paused;
+      update();
+    };
+    hero
+      .querySelectorAll("a")
+      .forEach((a) => a.addEventListener("focus", stop));
+    const onMotion = () => {
+      if (motion.matches) stop();
+    };
+    motion.addEventListener("change", onMotion);
+    const timer = setInterval(() => {
+      if (!paused && !document.hidden) show(1);
+    }, 6500);
+    heroCleanup = () => {
+      clearInterval(timer);
+      motion.removeEventListener("change", onMotion);
+    };
+    update();
+  }
+
+  const track = optional<HTMLElement>("#rabbit-track");
+  if (track) {
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let paused = motion.matches;
+    const pause = $<HTMLButtonElement>("#pause-rabbits");
+    const update = () => {
+      pause.textContent = paused ? "Play slideshow" : "Pause slideshow";
+    };
+    const advance = (direction: number) => {
+      const card = track.querySelector<HTMLElement>(".rabbit-card");
+      if (!card) return;
+      const step = card.getBoundingClientRect().width + 24;
+      const end = track.scrollWidth - track.clientWidth;
+      const target =
+        direction > 0 && track.scrollLeft >= end - 4
+          ? 0
+          : direction < 0 && track.scrollLeft <= 4
+            ? end
+            : track.scrollLeft + direction * step;
+      track.scrollTo({
+        left: target,
+        behavior: motion.matches ? "instant" : "smooth",
+      });
+    };
+    const stop = () => {
+      paused = true;
+      update();
+    };
+    $("#previous-rabbit").onclick = () => {
+      stop();
+      advance(-1);
+    };
+    $("#next-rabbit").onclick = () => {
+      stop();
+      advance(1);
+    };
+    pause.onclick = () => {
+      paused = !paused;
+      update();
+    };
+    track.addEventListener("focusin", stop);
+    track.addEventListener("pointerdown", stop);
+    const motionChange = () => {
+      if (motion.matches) stop();
+    };
+    motion.addEventListener("change", motionChange);
+    const timer = setInterval(() => {
+      if (
+        !paused &&
+        !document.hidden &&
+        !track.matches(":hover") &&
+        !track.contains(document.activeElement)
+      )
+        advance(1);
+    }, 5000);
+    carouselCleanup = () => {
+      clearInterval(timer);
+      motion.removeEventListener("change", motionChange);
+    };
+    update();
+  }
+
   if (optional("#filters")) {
     const f = $<HTMLFormElement>("#filters");
     f.addEventListener("submit", (e) => e.preventDefault());
@@ -335,21 +479,29 @@ function render() {
     $("#how-it-works")?.scrollIntoView({ behavior: "smooth" });
     return;
   }
+  heroCleanup?.();
+  heroCleanup = undefined;
+  carouselCleanup?.();
+  carouselCleanup = undefined;
   const parts = path.split("/");
   main.innerHTML =
     path === "/"
       ? home()
-      : parts[1] === "rabbits"
-        ? browse()
-        : parts[1] === "rabbit"
-          ? profile(decodeURIComponent(parts[2] || ""))
-          : path === "/staff"
-            ? staff()
-            : path === "/staff/new"
-              ? editor()
-              : parts[1] === "staff" && parts[2] === "edit"
-                ? editor(parts[3])
-                : notFound();
+      : parts[1] === "demo"
+        ? demoPage(parts.slice(2).join("/").replace(/\/$/, ""))
+        : path === "/staff/benefits"
+          ? benefits()
+          : parts[1] === "rabbits"
+            ? browse()
+            : parts[1] === "rabbit"
+              ? profile(decodeURIComponent(parts[2] || ""))
+              : path === "/staff"
+                ? staff()
+                : path === "/staff/new"
+                  ? editor()
+                  : parts[1] === "staff" && parts[2] === "edit"
+                    ? editor(parts[3])
+                    : notFound();
   document.querySelectorAll<HTMLElement>("[data-nav]").forEach((a) => {
     const active =
       a.dataset.nav ===
@@ -362,6 +514,8 @@ function render() {
     else a.removeAttribute("aria-current");
   });
   document.title = `${parts[1] === "staff" ? "Staff demo" : parts[1] === "rabbits" ? "Meet the rabbits" : parts[1] === "rabbit" ? "Rabbit profile" : "Vancouver Rabbit Rescue & Advocacy"} · VRRA`;
+  if (parts[1] === "demo")
+    document.title = `${demoPages[parts.slice(2).join("/")] || "Page"} · Demo POC · VRRA`;
   bind();
   window.scrollTo(0, 0);
   main.focus({ preventScroll: true });
