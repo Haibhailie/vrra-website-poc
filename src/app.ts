@@ -98,7 +98,55 @@ function staffTabs(benefits = false) {
   return `<nav class="staff-tabs" aria-label="Staff demo sections"><a href="#/staff" ${!benefits ? 'aria-current="page"' : ""}>Rabbit directory</a><a href="#/staff/benefits" ${benefits ? 'aria-current="page"' : ""}>Benefits of switching over from WordPress</a></nav>`;
 }
 function benefits() {
-  return `<section class="wrap section">${staffTabs(true)}<h1 class="benefits-title">Benefits of switching over from WordPress</h1><div class="benefits-panel" aria-label="Benefits content"></div></section>`;
+  const advantages = [
+    [
+      "01",
+      "Quick, easy modifications",
+      "Change a heading, swap a homepage photo, or adjust a seasonal colour scheme from one place. Shared templates carry design changes across the site, without rebuilding every page.",
+    ],
+    [
+      "02",
+      "Less time managing rabbit listings",
+      "A focused form for name, photos, description, location, tags, and adoption status. No duplicating pages or arranging blocks. Mark a rabbit adopted while keeping its record.",
+    ],
+    [
+      "03",
+      "Consistent pages",
+      "Every rabbit follows the same layout. Staff edit the information, while the template keeps photos, adoption actions, and mobile formatting consistent.",
+    ],
+    [
+      "04",
+      "A lighter public website",
+      "Static pages can be served without running WordPress, PHP, and database queries for each visit. Actual speed still depends on image sizes, hosting, and implementation.",
+    ],
+    [
+      "05",
+      "Designed for phones",
+      "Readable layouts, touch-friendly navigation, searchable listings, and forms built around how visitors and volunteers use the site on mobile.",
+    ],
+    [
+      "06",
+      "Fewer plugin conflicts",
+      "Reduce dependence on overlapping page builders and plugins. There are still software dependencies to maintain, but fewer separate tools controlling the same layout.",
+    ],
+    [
+      "07",
+      "Features that fit VRRA",
+      "Search and tags already work in this demo. Future additions can support bonded pairs, more detailed filters, and workflows shaped around the rescue’s needs.",
+    ],
+    [
+      "08",
+      "Traceable, reversible changes",
+      "Git records code changes. A future publishing system can also record content revisions, identify who published them, and restore an earlier version when needed.",
+    ],
+  ];
+  return `<section class="wrap section benefits-page">${staffTabs(true)}<p class="eyebrow">A purpose-built website for VRRA</p><h1 class="benefits-title">Benefits of switching over from WordPress</h1><p class="benefits-lead">Less time maintaining pages. More time keeping rabbit information accurate.</p><p class="benefits-context">WordPress can be fast and reliable. The opportunity is to simplify VRRA’s current setup and give volunteers tools designed for their everyday work.</p>
+ <div class="benefits-grid">${advantages.map(([n, title, body]) => `<article class="benefit-card"><span class="benefit-number">${n}</span><h2>${title}</h2><p>${body}</p></article>`).join("")}</div>
+ <section class="benefits-feature"><span class="pill">Proposed staff feature</span><h2>Update the homepage without editing code</h2><p>A “Website content” tab could let staff change approved text and images while protecting the layout. Small content updates would be a short form edit and preview, rather than a developer task. New layouts and features would still require development.</p><ul class="content-options"><li>Homepage heading and introduction</li><li>Hero photos and their order</li><li>“Ways to help” text</li><li>Contact details and social links</li><li>Seasonal theme selection</li></ul>
+ <figure class="publishing-mock"><figcaption><strong>Editor concept</strong> · Illustration only — these controls do not save or publish.</figcaption><div class="mock-columns"><div class="mock-editor"><div class="mock-top">Website content <span class="pill">Draft</span></div><div class="mock-label">Homepage heading</div><div class="mock-field">Vancouver Rabbit Rescue &amp; Advocacy</div><div class="mock-label">Introduction</div><div class="mock-field">Rescue, Shelter and Adopt Rabbits as House Pets</div><div class="mock-label">Hero photo</div><img class="mock-thumb" src="assets/brand/hero.jpg" alt="Example homepage rabbit photo" loading="lazy"><div class="mock-label">Seasonal theme</div><div class="mock-field">Christmas · evergreen &amp; cranberry</div><div class="mock-buttons" aria-hidden="true"><span>Save draft</span><span>Preview →</span></div></div><div class="mock-preview"><div class="mock-top">Preview <span class="pill">Not live</span></div><div class="mock-preview-hero"><img src="assets/brand/hero.jpg" alt="" loading="lazy"><div><h3>Vancouver Rabbit Rescue &amp; Advocacy</h3><p>Rescue, Shelter and Adopt Rabbits as House Pets</p></div></div><p class="mock-note">Check the real page layout before anything goes live. Include a mobile preview for volunteers editing on a phone.</p><div class="mock-buttons" aria-hidden="true"><span>Back to edit</span><span>Publish changes</span></div></div></div></figure></section>
+ <section class="benefits-feature"><h2>Edit → Save draft → Preview → Publish</h2><ol class="workflow-steps"><li><strong>Edit</strong><p>Update text or upload photos in a focused staff form.</p></li><li><strong>Save draft</strong><p>Store changes privately without changing the public site.</p></li><li><strong>Preview</strong><p>Check desktop and mobile layouts before publishing.</p></li><li><strong>Publish</strong><p>An authenticated service commits approved changes to GitHub; automated checks build and deploy the site.</p></li></ol><p>Staff would not need to use GitHub themselves. For extra review, drafts could create a branch and pull request automatically, with publishing merging the approved changes.</p><p>Instant previews can render inside the editor. A shareable preview link needs separate preview hosting; GitHub Pages does not automatically provide a preview for each draft.</p></section>
+ <section class="readiness-grid"><div class="readiness-card"><span class="pill">Working in this POC</span><h2>What you can try today</h2><ul><li>Static hosting and responsive layouts</li><li>Rabbit search, tags, and filters</li><li>Consistent profiles and photo galleries</li><li>Add, edit, and remove rabbits in this browser</li><li>JSON export and import for demo records</li><li>Central design changes, demonstrated by the Christmas theme</li></ul><a class="button secondary" href="#/staff">Try the rabbit directory</a></div><div class="readiness-card"><span class="pill">Still to build</span><h2>Before real staff publishing</h2><ul><li>Staff sign-in and server-enforced permissions</li><li>Shared records, drafts, and image storage</li><li>The website content editor and previews</li><li>Secure automatic commits and deployment status</li><li>Conflict checks when two people edit</li><li>Content revision history and rollback</li><li>Automated backups and tested restores</li></ul></div></section>
+ <aside class="benefits-caveat"><h2>A simpler workflow still needs maintenance</h2><p>A custom site makes us responsible for security, accessibility, updates, backups, and clear documentation. WordPress already offers a mature editing system and a large support ecosystem. We should avoid replacing plugin dependence with dependence on one developer.</p><p>GitHub Pages alone cannot securely write commits. Publishing needs a small backend or a Git-connected content service; repository write credentials must never be placed in browser code. Photos should use dedicated image storage as the library grows.</p><p><strong>Today’s staff demo saves only in your browser.</strong> It has no shared publishing or staff authentication. Git history is not a substitute for backups of records and uploaded photos. Faster updates and lower maintenance are goals, not guarantees.</p></aside></section>`;
 }
 function staff() {
   return `<section class="wrap">${staffTabs()}${pageTitle("A simpler way to care", "Your rabbit directory", "Add a new arrival, update a story, or mark a bunny as adopted—all in one place.")}<div class="notice"><strong>Staff workflow demo · saved on this browser only</strong>No sign-in or shared publishing yet. Changes affect your preview here, not WordPress or other visitors. Export a backup to keep or transfer your work. Never enter adopter information here.</div><div class="staff-toolbar"><label>Find a rabbit<input type="search" id="staff-search" placeholder="Search names, tags, descriptions…"></label><label>Status<select id="staff-status"><option value="">All statuses</option>${Object.entries(
