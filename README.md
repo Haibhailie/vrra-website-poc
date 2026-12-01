@@ -114,4 +114,4 @@ Adoptable Rabbits opens the local POC directory. Other public navigation links o
 
 ## Seasonal demo presentation
 
-The seasonal theme tokens at the end of `styles.css` control the evergreen, cranberry, cream, and gold palette. Homepage copy, logo, and rabbit records remain unchanged. The homepage rabbit carousel has previous/next and play/pause controls, touch scrolling, and reduced-motion support. Automatic movement pauses on interaction and while the page is hidden. Unbuilt site pages use `#/demo/...` routes rather than sending visitors to staging. Staff demo includes an intentionally empty WordPress benefits section.
+The seasonal theme tokens at the end of `styles.css` control the evergreen, cranberry, cream, and gold palette. Homepage copy, logo, and rabbit records remain unchanged. The homepage adoption section uses a static three-card grid. Only the main hero rotates photos, with a soft crossfade and horizontal drift, previous/next and pause controls, and reduced-motion support. Unbuilt site pages use `#/demo/...` routes rather than sending visitors to staging. Staff demo includes an intentionally empty WordPress benefits section.

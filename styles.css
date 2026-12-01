@@ -1577,3 +1577,58 @@ body {
     transition: none;
   }
 }
+
+/* A gentle crossfade with a small horizontal drift, only in the main hero. */
+.hero-slide {
+  opacity: 0;
+  transform: translateX(2%) scale(1.04);
+  transition:
+    opacity 1.6s ease-in-out,
+    transform 6.5s cubic-bezier(0.2, 0.6, 0.3, 1);
+  will-change: opacity, transform;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  transform: translateX(0) scale(1.01);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-slide.is-active {
+    transition: none;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+/* Clear interaction feedback without adding visual clutter. */
+#primary-nav a:hover,
+.nav-group summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.hero-controls button,
+.menu-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+.nav-group summary:focus-visible {
+  outline: 3px solid var(--festive-gold);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.nav-group > div a {
+  padding: 10px 4px;
+}
+#how-it-works {
+  scroll-margin-top: 24px;
+}
+@media (hover: hover) {
+  .button {
+    transition:
+      background-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .button:hover {
+    box-shadow: 0 4px 14px #182f241c;
+  }
+}
